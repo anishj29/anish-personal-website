@@ -6,13 +6,14 @@ import "./globals.css";
 
 const newsreader = Newsreader({
   subsets: ["latin"],
+  weight: ["300", "400", "500"],
   variable: "--font-newsreader",
   display: "swap",
 });
 
 const plexSans = IBM_Plex_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["300", "400", "500"],
   variable: "--font-plex-sans",
   display: "swap",
 });
@@ -20,7 +21,7 @@ const plexSans = IBM_Plex_Sans({
 export const metadata: Metadata = {
   title: "Anish Jha — Software Engineer",
   description:
-    "Computer Science student at Rutgers and software engineer. Experience at Wells Fargo, PSEG, and more.",
+    "Full-stack software engineer and Rutgers Computer Science student. Experience at Wells Fargo, PSEG, and more.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

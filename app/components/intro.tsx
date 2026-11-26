@@ -20,23 +20,26 @@ export default function Intro() {
   };
 
   return (
-    <section id="about" className="intro-section section bg-[var(--bg)]">
-      <div className="section-inner">
-        <p className="section-label">About</p>
-        <h2 className="section-title mb-12 sm:mb-16">Get to know me</h2>
+    <section id="about" className="intro-section section">
+      <div className="container-page">
+        <header className="section-header">
+          <p className="section-label">About</p>
+          <h2 className="section-title">Get to know me</h2>
+          <p className="section-lead">
+            A bit more about how I work, and what I do outside of it.
+          </p>
+        </header>
 
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.4fr)] lg:gap-16">
           <aside className="space-y-6">
             <div>
-              <h3 className="font-display text-2xl font-medium text-[var(--ink)]">
-                {intro.name}
-              </h3>
-              <p className="mt-1 text-sm uppercase tracking-[0.14em] text-[var(--muted)]">
+              <h3 className="item-title">{intro.name}</h3>
+              <p className="meta mt-2">
                 {intro.title}
               </p>
             </div>
 
-            <ul className="space-y-3 text-sm sm:text-base">
+            <ul className="space-y-3 border-t border-[var(--border)] pt-6 text-sm sm:text-base">
               <li>
                 <a
                   href={`mailto:${intro.email}`}
@@ -82,7 +85,7 @@ export default function Intro() {
 
           <div className="space-y-10">
             <div>
-              <h3 className="mb-4 border-b border-[var(--border)] pb-2 font-display text-xl font-medium text-[var(--ink)]">
+              <h3 className="item-title mb-4 border-b border-[var(--border)] pb-3">
                 {intro.aboutMe.title}
               </h3>
               <div className="space-y-4">
@@ -95,7 +98,7 @@ export default function Intro() {
             </div>
 
             <div>
-              <h3 className="mb-4 border-b border-[var(--border)] pb-2 font-display text-xl font-medium text-[var(--ink)]">
+              <h3 className="item-title mb-4 border-b border-[var(--border)] pb-3">
                 {intro.beyondTheCode.title}
               </h3>
               <div className="space-y-4">

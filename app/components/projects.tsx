@@ -1,60 +1,201 @@
 import projectsData from "../data/projects.json";
-import type { ProjectEntry } from "../types/content";
+import introData from "../data/intro.json";
+import type { IntroData, ProjectEntry } from "../types/content";
+import ChatTrigger from "./chat-trigger";
 
 const projects = projectsData as ProjectEntry[];
+const intro = introData as IntroData;
 
-export default function Projects() {
+const featured = projects.find((p) => p.featured);
+const others = projects.filter((p) => !p.featured);
+
+function TechChips({ items }: { items: string[] }) {
   return (
-    <section
-      id="projects"
-      className="projects-section section border-t border-[var(--border)] bg-[var(--bg)]"
-    >
-      <div className="section-inner">
-        <p className="section-label">Projects</p>
-        <h2 className="section-title mb-3">Selected work</h2>
-        <p className="prose-block mb-12 max-w-2xl sm:mb-16">
-          Product and research builds I&apos;ve shipped — open any card for the
-          live link or write-up.
-        </p>
+    <ul className="flex flex-wrap gap-1.5" aria-label="Tech stack">
+      {items.map((tech) => (
+        <li key={tech} className="chip">
+          {tech}
+        </li>
+      ))}
+    </ul>
+  );
+}
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5">
-          {projects.map((project) => (
+/**
+ * Screenshot strip for the featured project. Set `image` on the featured
+ * project in data/projects.json to replace the placeholder. The image sits
+ * flush with the card's bottom edge, like a product UI peeking out.
+ */
+function ShowcaseVisual({ project }: { project: ProjectEntry }) {
+  if (project.image) {
+    return (
+      <div className="overflow-hidden border border-b-0 border-[var(--border)] bg-[#f5f3ed]">
+        {/* Overscan trims a thin capture artifact on the image's side edges. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={project.image}
+          alt={`Screenshot of ${project.name}`}
+          loading="lazy"
+          className="-ml-[0.8%] block w-[101.6%] max-w-none"
+        />
+      </div>
+    );
+  }
+
+  const host = new URL(project.url).hostname.replace(/^www\./, "");
+  return (
+    <div
+      className="flex aspect-[2/1] w-full items-center justify-center border border-b-0 border-[var(--border)] bg-[var(--bg-elevated)]"
+      aria-hidden
+    >
+      <span className="rounded border border-[var(--border)] px-3 py-1.5 text-xs text-[var(--muted)]">
+        {host}
+      </span>
+    </div>
+  );
+}
+
+function FeaturedProject({ project }: { project: ProjectEntry }) {
+  return (
+    <article className="overflow-hidden rounded border border-[var(--border)] bg-[var(--bg-elevated)]">
+      <div className="grid grid-cols-1 gap-10 p-7 sm:p-10 lg:grid-cols-2 lg:gap-16">
+        <div>
+          <span className="inline-block rounded border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2 py-0.5 text-xs text-[var(--accent)]">
+            Featured product
+          </span>
+
+          <h3 className="mt-6 font-display text-4xl font-light leading-[1.05] tracking-[-0.02em] text-[var(--ink)] sm:text-5xl">
+            {project.name}
+          </h3>
+          {project.tagline && (
+            <p className="mt-4 text-lg leading-snug text-[var(--ink)]/80 sm:text-xl">
+              {project.tagline}
+            </p>
+          )}
+          <p className="prose-block mt-5">{project.description}</p>
+        </div>
+
+        <div className="flex flex-col justify-end">
+          {project.highlights && (
+            <dl className="grid grid-cols-1 border-t border-[var(--border)] sm:grid-cols-3">
+              {project.highlights.map((h) => (
+                <div
+                  key={h.label}
+                  className="border-b border-[var(--border)] py-4 sm:border-b-0 sm:pr-4 sm:[&:not(:first-child)]:border-l sm:[&:not(:first-child)]:pl-4"
+                >
+                  <dt className="meta">{h.label}</dt>
+                  <dd className="mt-1.5 font-display text-xl font-light leading-snug tracking-[-0.01em] text-[var(--ink)] sm:text-2xl">
+                    {h.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          )}
+
+          <div className="mt-6">
+            <TechChips items={project.techStack} />
+          </div>
+
+          <div className="mt-8 flex flex-wrap gap-2">
             <a
-              key={project.url}
               href={project.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex flex-col border border-[var(--border)] bg-[var(--bg-elevated)] p-6 transition-colors duration-200 hover:border-[var(--accent)] sm:p-7"
+              className="btn-primary"
             >
-              <div className="flex items-start justify-between gap-3">
-                <h3 className="font-display text-xl font-medium text-[var(--ink)] transition-colors group-hover:text-[var(--accent)] sm:text-2xl">
-                  {project.name}
-                </h3>
-                <span
-                  className="mt-1 text-[var(--muted)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-[var(--accent)]"
-                  aria-hidden
-                >
-                  →
-                </span>
-              </div>
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-[var(--muted)] sm:text-base">
-                {project.description}
-              </p>
-              <p className="mt-5 text-xs uppercase tracking-[0.12em] text-[var(--ink)]/70">
-                {project.techStack}
-              </p>
+              Visit {project.name}
             </a>
-          ))}
+            <ChatTrigger className="btn-ghost">Ask my AI clone about it</ChatTrigger>
+          </div>
         </div>
+      </div>
 
-        <div className="mt-12 text-center sm:mt-16">
+      <div className="border-t border-[var(--border)] bg-[var(--bg)] px-5 pt-5 sm:px-10 sm:pt-10">
+        <a
+          href={project.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          tabIndex={-1}
+          aria-hidden
+          className="block"
+        >
+          <ShowcaseVisual project={project} />
+        </a>
+      </div>
+    </article>
+  );
+}
+
+function ProjectItem({ project }: { project: ProjectEntry }) {
+  return (
+    <article className="flex flex-col border-t border-[var(--border)] pt-6">
+      <h4 className="item-title">
+        <a
+          href={project.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="transition-colors duration-200 hover:text-[var(--accent)]"
+        >
+          {project.name}
+        </a>
+      </h4>
+      <p className="mt-3 flex-1 text-sm leading-relaxed text-[var(--muted)] sm:text-base">
+        {project.description}
+      </p>
+      <div className="mt-5">
+        <TechChips items={project.techStack} />
+      </div>
+      <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
+        {project.links.map((link) => (
           <a
-            href="https://github.com/anishj29"
+            key={link.url}
+            href={link.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-primary"
+            className="link-chevron"
           >
-            View GitHub profile
+            {link.label}
+          </a>
+        ))}
+      </div>
+    </article>
+  );
+}
+
+export default function Projects() {
+  return (
+    <section id="projects" className="projects-section section">
+      <div className="container-page">
+        <header className="section-header">
+          <p className="section-label">Projects</p>
+          <h2 className="section-title">Built and shipped</h2>
+          <p className="section-lead">
+            Products I&apos;ve designed and built end to end, from AI-powered web
+            apps to mobile AR.
+          </p>
+        </header>
+
+        {featured && <FeaturedProject project={featured} />}
+
+        {others.length > 0 && (
+          <div className="mt-20 sm:mt-24">
+            <h3 className="meta mb-8">More projects</h3>
+            <div className="grid grid-cols-1 gap-x-10 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+              {others.map((project) => (
+                <ProjectItem key={project.name} project={project} />
+              ))}
+            </div>
+          </div>
+        )}
+
+        <div className="mt-14 sm:mt-16">
+          <a
+            href={intro.github.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-ghost"
+          >
+            More on GitHub
           </a>
         </div>
       </div>

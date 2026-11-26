@@ -45,12 +45,33 @@ export interface ExperienceEntry {
   category: string;
 }
 
+export interface ProjectLink {
+  label: string;
+  url: string;
+}
+
 export interface ProjectEntry {
   name: string;
   description: string;
-  techStack: string;
+  techStack: string[];
+  /** Primary destination for the card title. */
   url: string;
+  /** Labelled links shown at the bottom of the card (e.g. Live, Code, Write-up). */
+  links: ProjectLink[];
   icon: ProjectIcon;
+  /** Featured projects get the full-width product showcase. */
+  featured?: boolean;
+  /** Featured only: one-line pitch shown as the showcase headline. */
+  tagline?: string;
+  /** Featured only: short facts shown in a ledger-style list. */
+  highlights?: ProjectHighlight[];
+  /** Featured only: screenshot path (under /public) or URL; a placeholder is shown when absent. */
+  image?: string;
+}
+
+export interface ProjectHighlight {
+  label: string;
+  value: string;
 }
 
 export interface IntroLink {
@@ -70,6 +91,7 @@ export interface IntroSection {
 export interface IntroData {
   name: string;
   title: string;
+  graduation: string;
   email: string;
   phone: string;
   linkedin: IntroLink;

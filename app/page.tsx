@@ -6,6 +6,7 @@ import Projects from "./components/projects";
 import Footer from "./components/footer";
 import Volunteer from "./components/volunteer";
 import PortfolioChat from "./components/portfolio-chat";
+import ChatTrigger from "./components/chat-trigger";
 import introData from "./data/intro.json";
 import type { IntroData } from "./types/content";
 
@@ -22,23 +23,22 @@ export default function Home() {
       <section
         id="hero"
         aria-label="Introduction"
-        className="hero-surface relative flex min-h-[88vh] w-full items-center overflow-hidden pt-20"
+        className="relative flex min-h-[min(88vh,820px)] w-full items-center bg-[var(--hero-bg)] pt-16"
       >
-        <div className="hero-noise pointer-events-none absolute inset-0" aria-hidden />
-
-        <div className="relative z-10 mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-10 px-5 py-16 sm:px-8 md:grid-cols-[1.15fr_0.85fr] md:gap-14 lg:px-12 lg:py-20">
+        <div className="container-page grid grid-cols-1 items-center gap-12 py-16 md:grid-cols-[1.2fr_0.8fr] md:gap-16 lg:py-24">
           <div>
-            <p className="hero-animate section-label !text-[var(--accent)]">
-              Software engineer · Rutgers CS
+            <p className="hero-animate section-label">
+              Rutgers CS · Graduating {intro.graduation}
             </p>
-            <h1 className="hero-animate-delay font-display text-5xl font-medium tracking-tight text-[var(--hero-ink)] sm:text-6xl md:text-7xl">
-              Anish Jha
+            <h1 className="hero-animate-delay font-display text-5xl font-light leading-[1.03] tracking-[-0.025em] text-[var(--hero-ink)] sm:text-6xl md:text-7xl">
+              {intro.name}
             </h1>
-            <p className="hero-animate-delay-2 mt-5 max-w-xl text-base leading-relaxed text-[var(--hero-muted)] sm:text-lg">
-              Building reliable product and data systems — currently a SWE Intern
-              at Wells Fargo on AI-driven workforce forecasting.
+            <p className="hero-animate-delay-2 mt-6 max-w-xl text-lg font-light leading-relaxed text-[var(--hero-muted)] sm:text-xl">
+              Full-stack engineer building reliable product and data systems.
+              Most recently a SWE Intern at Wells Fargo on AI-driven workforce
+              forecasting. Seeking full-time software engineering roles.
             </p>
-            <div className="hero-animate-delay-2 mt-8 flex flex-wrap gap-3">
+            <div className="hero-animate-delay-2 mt-9 flex flex-wrap gap-2">
               <a href="#experience" className="btn-primary">
                 View experience
               </a>
@@ -46,40 +46,34 @@ export default function Home() {
                 href={intro.resume.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-ghost"
+                className="btn-ghost-dark"
               >
                 Download resume
               </a>
             </div>
+            <ChatTrigger className="hero-animate-delay-2 link-chevron mt-6 text-[var(--hero-muted)] hover:text-[var(--hero-ink)]">
+              Ask my AI clone about my experience
+            </ChatTrigger>
           </div>
 
-          <div className="hero-animate-delay-2 relative mx-auto w-full max-w-sm md:max-w-none">
+          <div className="hero-animate-delay-2 mx-auto w-full max-w-sm md:max-w-none">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={PHOTO_URL}
               alt="Anish Jha"
-              className="aspect-[4/5] w-full object-cover object-center grayscale-[20%] contrast-[1.05]"
-            />
-            <div
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[var(--hero-bg)]/50 via-transparent to-transparent"
-              aria-hidden
+              className="aspect-[4/5] w-full border border-[var(--hero-border)] object-cover object-center"
             />
           </div>
         </div>
-
-        <a
-          href="#about"
-          className="absolute bottom-6 left-1/2 z-10 -translate-x-1/2 text-sm text-[var(--hero-muted)] transition-colors hover:text-[var(--hero-ink)]"
-        >
-          Scroll
-        </a>
       </section>
 
-      <Intro />
-      <Education />
-      <Experience />
-      <Volunteer />
-      <Projects />
+      <main>
+        <Experience />
+        <Projects />
+        <Education />
+        <Intro />
+        <Volunteer />
+      </main>
       <PortfolioChat />
       <Footer />
     </div>

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport, type UIMessage } from "ai";
+import { OPEN_CHAT_EVENT } from "./chat-trigger";
 
 /** Renders plain text from a UI message (AI SDK v6 uses `parts`, not `content`). */
 function messageText(message: UIMessage): string {
@@ -68,6 +69,12 @@ export default function PortfolioChat() {
   const rateLimitReached = Boolean(error && isRateLimitError(error));
 
   useEffect(() => {
+    const onOpen = () => setOpen(true);
+    window.addEventListener(OPEN_CHAT_EVENT, onOpen);
+    return () => window.removeEventListener(OPEN_CHAT_EVENT, onOpen);
+  }, []);
+
+  useEffect(() => {
     if (!open) return;
     const onKeyDown = (e: globalThis.KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
@@ -90,7 +97,7 @@ export default function PortfolioChat() {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="fixed bottom-6 right-4 z-[100] flex h-12 w-12 items-center justify-center rounded-full bg-[var(--accent)] text-white shadow-lg transition-colors duration-200 hover:bg-[#32728e] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 md:right-6"
+          className="fixed bottom-6 right-4 z-[100] flex h-12 w-12 items-center justify-center rounded border border-[var(--accent)] bg-[var(--accent)] text-white transition-colors duration-200 hover:bg-[var(--accent-hover)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 md:right-6"
           aria-label="Open chat with digital clone"
           aria-expanded={open}
         >
@@ -115,7 +122,7 @@ export default function PortfolioChat() {
         <div className="fixed inset-0 z-[100] flex items-end justify-end p-4 md:p-6">
           <button
             type="button"
-            className="absolute inset-0 bg-[var(--hero-bg)]/40"
+            className="absolute inset-0 bg-[var(--hero-bg)]/50"
             aria-label="Close chat"
             onClick={() => setOpen(false)}
           />
@@ -124,19 +131,19 @@ export default function PortfolioChat() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="portfolio-chat-title"
-            className="relative flex max-h-[min(85vh,560px)] w-full max-w-md flex-col border border-[var(--border)] bg-[var(--bg-elevated)] p-4 text-[var(--ink)] shadow-xl"
+            className="relative flex max-h-[min(85vh,560px)] w-full max-w-md flex-col rounded border border-[var(--border)] bg-[var(--bg-elevated)] p-5 text-[var(--ink)]"
           >
             <div className="mb-3 flex shrink-0 items-center justify-between border-b border-[var(--border)] pb-3">
               <h2
                 id="portfolio-chat-title"
-                className="font-display text-lg font-medium"
+                className="font-display text-xl font-light tracking-[-0.01em]"
               >
                 Chat with my Digital Clone
               </h2>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="rounded-md px-2 py-1 text-sm text-[var(--muted)] transition-colors hover:bg-[var(--bg)] hover:text-[var(--ink)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                className="rounded px-2 py-1 text-sm text-[var(--muted)] transition-colors hover:bg-[var(--bg)] hover:text-[var(--ink)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                 aria-label="Close"
               >
                 Close
@@ -145,13 +152,13 @@ export default function PortfolioChat() {
 
             {rateLimitReached && (
               <div
-                className="mb-3 shrink-0 border border-amber-200 bg-amber-50 p-3 text-sm text-amber-950"
+                className="mb-3 shrink-0 rounded border border-[var(--accent-border)] bg-[var(--accent-soft)] p-3 text-sm text-[var(--ink)]"
                 role="alert"
               >
                 <p className="font-medium">
                   You&apos;ve hit the message limit for now
                 </p>
-                <p className="mt-1 leading-relaxed text-amber-900/90">
+                <p className="mt-1 leading-relaxed text-[var(--muted)]">
                   To keep this chat fast and fair for everyone, you can send a
                   handful of messages per minute. Give it a short pause—about a
                   minute—and you&apos;ll be good to go again.
@@ -159,7 +166,7 @@ export default function PortfolioChat() {
                 <button
                   type="button"
                   onClick={() => clearError()}
-                  className="mt-2 text-sm font-medium text-amber-900 underline decoration-amber-700/60 underline-offset-2 hover:text-amber-950"
+                  className="link-accent mt-2 text-sm underline underline-offset-2"
                 >
                   Dismiss
                 </button>
@@ -180,7 +187,7 @@ export default function PortfolioChat() {
                   }`}
                 >
                   <span
-                    className={`inline-block max-w-[85%] break-words rounded-md p-2.5 text-left text-sm whitespace-pre-wrap leading-relaxed ${
+                    className={`inline-block max-w-[85%] break-words rounded p-2.5 text-left text-sm whitespace-pre-wrap leading-relaxed ${
                       m.role === "user"
                         ? "bg-[var(--accent)] text-white"
                         : "bg-[var(--bg)] text-[var(--ink)]"
@@ -211,13 +218,13 @@ export default function PortfolioChat() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="e.g., What did you do at Wells Fargo?"
-                className="min-w-0 flex-1 rounded-md border border-[var(--border)] bg-[var(--bg-elevated)] p-2.5 text-sm text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none focus:ring-1 focus:ring-[var(--accent)] disabled:bg-[var(--bg)] disabled:text-[var(--muted)]"
+                className="min-w-0 flex-1 rounded border border-[var(--border)] bg-[var(--bg-elevated)] p-2.5 text-sm text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none focus:ring-1 focus:ring-[var(--accent)] disabled:bg-[var(--bg)] disabled:text-[var(--muted)]"
                 disabled={isBusy || rateLimitReached}
               />
               <button
                 type="submit"
                 disabled={isBusy || rateLimitReached}
-                className="shrink-0 rounded-md bg-[var(--accent)] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#32728e] disabled:opacity-50"
+                className="shrink-0 rounded bg-[var(--accent)] px-4 py-2 text-sm text-white transition-colors hover:bg-[var(--accent-hover)] disabled:opacity-50"
               >
                 Send
               </button>

@@ -14,12 +14,16 @@ const config: Config = {
         ink: "var(--ink)",
         muted: "var(--muted)",
         accent: "var(--accent)",
+        "accent-hover": "var(--accent-hover)",
         "accent-soft": "var(--accent-soft)",
         border: "var(--border)",
         "bg-elevated": "var(--bg-elevated)",
         "hero-bg": "var(--hero-bg)",
         "hero-ink": "var(--hero-ink)",
         "hero-muted": "var(--hero-muted)",
+      },
+      borderRadius: {
+        DEFAULT: "var(--radius)",
       },
       fontFamily: {
         sans: ["var(--font-plex-sans)", "system-ui", "sans-serif"],
