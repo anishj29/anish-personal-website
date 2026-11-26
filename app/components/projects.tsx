@@ -60,11 +60,7 @@ function FeaturedProject({ project }: { project: ProjectEntry }) {
     <article className="overflow-hidden rounded border border-[var(--border)] bg-[var(--bg-elevated)]">
       <div className="grid grid-cols-1 gap-10 p-7 sm:p-10 lg:grid-cols-2 lg:gap-16">
         <div>
-          <span className="inline-block rounded border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2 py-0.5 text-xs text-[var(--accent)]">
-            Featured product
-          </span>
-
-          <h3 className="mt-6 font-display text-4xl font-light leading-[1.05] tracking-[-0.02em] text-[var(--ink)] sm:text-5xl">
+          <h3 className="font-display text-4xl font-light leading-[1.05] tracking-[-0.02em] text-[var(--ink)] sm:text-5xl">
             {project.name}
           </h3>
           {project.tagline && (
