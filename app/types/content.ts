@@ -93,7 +93,6 @@ export interface IntroData {
   title: string;
   graduation: string;
   email: string;
-  phone: string;
   linkedin: IntroLink;
   github: IntroLink;
   resume: IntroResume;

@@ -50,7 +50,6 @@ export default function Intro() {
                   {intro.email}
                 </a>
               </li>
-              <li className="text-[var(--muted)]">{intro.phone}</li>
               <li>
                 <a
                   href={intro.linkedin.url}
