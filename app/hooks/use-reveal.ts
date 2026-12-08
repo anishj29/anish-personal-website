@@ -17,7 +17,9 @@ export function useReveal(selector: string) {
           }
         });
       },
-      { threshold: 0.12 }
+      // threshold 0 + a bottom inset (instead of a % threshold) so very tall
+      // entries still reveal on short phone screens, just as they come into view.
+      { threshold: 0, rootMargin: "0px 0px -8% 0px" }
     );
 
     nodes.forEach((node) => observer.observe(node));

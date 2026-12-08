@@ -1,6 +1,10 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
+  future: {
+    // Only apply hover: styles on devices that can hover, so taps don't leave stuck hover states.
+    hoverOnlyWhenSupported: true,
+  },
   content: [
     "./app/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./app/components/**/*.{js,ts,jsx,tsx,mdx}",

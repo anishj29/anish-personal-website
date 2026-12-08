@@ -39,11 +39,11 @@ export default function Intro() {
               </p>
             </div>
 
-            <ul className="space-y-3 border-t border-[var(--border)] pt-6 text-sm sm:text-base">
+            <ul className="space-y-1 border-t border-[var(--border)] pt-4 text-base sm:space-y-3 sm:pt-6">
               <li>
                 <a
                   href={`mailto:${intro.email}`}
-                  className="link-accent"
+                  className="link-accent max-sm:inline-flex max-sm:min-h-[44px] max-sm:items-center"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -53,7 +53,7 @@ export default function Intro() {
               <li>
                 <a
                   href={intro.linkedin.url}
-                  className="link-accent"
+                  className="link-accent max-sm:inline-flex max-sm:min-h-[44px] max-sm:items-center"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -63,7 +63,7 @@ export default function Intro() {
               <li>
                 <a
                   href={intro.github.url}
-                  className="link-accent"
+                  className="link-accent max-sm:inline-flex max-sm:min-h-[44px] max-sm:items-center"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -74,7 +74,7 @@ export default function Intro() {
                 <button
                   type="button"
                   onClick={handleDownloadResume}
-                  className="link-accent cursor-pointer text-left"
+                  className="link-accent cursor-pointer text-left max-sm:min-h-[44px]"
                 >
                   {intro.resume.label}
                 </button>

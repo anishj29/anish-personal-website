@@ -30,13 +30,13 @@ function ShowcaseVisual({ project }: { project: ProjectEntry }) {
   if (project.image) {
     return (
       <div className="overflow-hidden border border-b-0 border-[var(--border)] bg-[#f5f3ed]">
-        {/* Overscan trims a thin capture artifact on the image's side edges. */}
+        {/* Phones: centered 4:3 crop keeps the UI legible. sm+: full image, with overscan trimming a thin capture artifact on its side edges. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={project.image}
           alt={`Screenshot of ${project.name}`}
           loading="lazy"
-          className="-ml-[0.8%] block w-[101.6%] max-w-none"
+          className="block aspect-[4/3] w-full object-cover object-center sm:-ml-[0.8%] sm:aspect-auto sm:w-[101.6%] sm:max-w-none"
         />
       </div>
     );
@@ -58,7 +58,7 @@ function ShowcaseVisual({ project }: { project: ProjectEntry }) {
 function FeaturedProject({ project }: { project: ProjectEntry }) {
   return (
     <article className="overflow-hidden rounded border border-[var(--border)] bg-[var(--bg-elevated)]">
-      <div className="grid grid-cols-1 gap-10 p-7 sm:p-10 lg:grid-cols-2 lg:gap-16">
+      <div className="grid grid-cols-1 gap-8 p-5 sm:gap-10 sm:p-10 lg:grid-cols-2 lg:gap-16">
         <div>
           <h3 className="font-display text-4xl font-light leading-[1.05] tracking-[-0.02em] text-[var(--ink)] sm:text-5xl">
             {project.name}
@@ -92,7 +92,7 @@ function FeaturedProject({ project }: { project: ProjectEntry }) {
             <TechChips items={project.techStack} />
           </div>
 
-          <div className="mt-8 flex flex-wrap gap-2">
+          <div className="mt-8 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
             <a
               href={project.url}
               target="_blank"
@@ -130,18 +130,18 @@ function ProjectItem({ project }: { project: ProjectEntry }) {
           href={project.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="transition-colors duration-200 hover:text-[var(--accent)]"
+          className="transition-colors duration-200 hover:text-[var(--accent)] max-sm:inline-flex max-sm:min-h-[44px] max-sm:items-center"
         >
           {project.name}
         </a>
       </h4>
-      <p className="mt-3 flex-1 text-sm leading-relaxed text-[var(--muted)] sm:text-base">
+      <p className="mt-1 flex-1 text-base leading-relaxed text-[var(--muted)] sm:mt-3 sm:leading-6">
         {project.description}
       </p>
       <div className="mt-5">
         <TechChips items={project.techStack} />
       </div>
-      <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
+      <div className="mt-4 flex flex-wrap gap-x-5 sm:mt-5 sm:gap-y-2">
         {project.links.map((link) => (
           <a
             key={link.url}
@@ -174,9 +174,9 @@ export default function Projects() {
         {featured && <FeaturedProject project={featured} />}
 
         {others.length > 0 && (
-          <div className="mt-20 sm:mt-24">
+          <div className="mt-16 sm:mt-24">
             <h3 className="meta mb-8">More projects</h3>
-            <div className="grid grid-cols-1 gap-x-10 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-x-10 gap-y-10 sm:gap-y-12 md:grid-cols-2 lg:grid-cols-3">
               {others.map((project) => (
                 <ProjectItem key={project.name} project={project} />
               ))}

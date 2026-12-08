@@ -97,7 +97,7 @@ export default function PortfolioChat() {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="fixed bottom-6 right-4 z-[100] flex h-12 w-12 items-center justify-center rounded border border-[var(--accent)] bg-[var(--accent)] text-white transition-colors duration-200 hover:bg-[var(--accent-hover)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 md:right-6"
+          className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 z-[100] flex h-12 w-12 sm:bottom-6 items-center justify-center rounded border border-[var(--accent)] bg-[var(--accent)] text-white transition-colors duration-200 hover:bg-[var(--accent-hover)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 md:right-6"
           aria-label="Open chat with digital clone"
           aria-expanded={open}
         >
@@ -119,7 +119,7 @@ export default function PortfolioChat() {
       )}
 
       {open && (
-        <div className="fixed inset-0 z-[100] flex items-end justify-end p-4 md:p-6">
+        <div className="fixed inset-0 z-[100] flex items-end justify-end sm:p-4 md:p-6">
           <button
             type="button"
             className="absolute inset-0 bg-[var(--hero-bg)]/50"
@@ -131,7 +131,7 @@ export default function PortfolioChat() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="portfolio-chat-title"
-            className="relative flex max-h-[min(85vh,560px)] w-full max-w-md flex-col rounded border border-[var(--border)] bg-[var(--bg-elevated)] p-5 text-[var(--ink)]"
+            className="relative flex max-h-[85dvh] w-full flex-col rounded-t border-t border-[var(--border)] bg-[var(--bg-elevated)] p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] text-[var(--ink)] sm:max-h-[min(85vh,560px)] sm:max-w-md sm:rounded sm:border sm:pb-5"
           >
             <div className="mb-3 flex shrink-0 items-center justify-between border-b border-[var(--border)] pb-3">
               <h2
@@ -143,7 +143,7 @@ export default function PortfolioChat() {
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="rounded px-2 py-1 text-sm text-[var(--muted)] transition-colors hover:bg-[var(--bg)] hover:text-[var(--ink)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                className="rounded px-2 py-1 text-sm text-[var(--muted)] transition-colors max-sm:-mr-2 max-sm:inline-flex max-sm:h-11 max-sm:items-center max-sm:py-0 max-sm:text-[0.9375rem] hover:bg-[var(--bg)] hover:text-[var(--ink)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                 aria-label="Close"
               >
                 Close
@@ -152,7 +152,7 @@ export default function PortfolioChat() {
 
             {rateLimitReached && (
               <div
-                className="mb-3 shrink-0 rounded border border-[var(--accent-border)] bg-[var(--accent-soft)] p-3 text-sm text-[var(--ink)]"
+                className="mb-3 shrink-0 rounded border border-[var(--accent-border)] bg-[var(--accent-soft)] p-3 text-[0.9375rem] text-[var(--ink)] sm:text-sm"
                 role="alert"
               >
                 <p className="font-medium">
@@ -166,16 +166,16 @@ export default function PortfolioChat() {
                 <button
                   type="button"
                   onClick={() => clearError()}
-                  className="link-accent mt-2 text-sm underline underline-offset-2"
+                  className="link-accent mt-2 text-sm underline underline-offset-2 max-sm:min-h-[44px] max-sm:text-[0.9375rem]"
                 >
                   Dismiss
                 </button>
               </div>
             )}
 
-            <div className="min-h-0 flex-1 overflow-y-auto border-b border-[var(--border)] pb-3">
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain border-b border-[var(--border)] pb-3">
               {messages.length === 0 && (
-                <p className="text-sm italic text-[var(--muted)]">
+                <p className="text-[0.9375rem] italic text-[var(--muted)] sm:text-sm">
                   Ask me about my experience or projects...
                 </p>
               )}
@@ -187,7 +187,7 @@ export default function PortfolioChat() {
                   }`}
                 >
                   <span
-                    className={`inline-block max-w-[85%] break-words rounded p-2.5 text-left text-sm whitespace-pre-wrap leading-relaxed ${
+                    className={`inline-block max-w-[85%] break-words rounded p-2.5 text-left text-[0.9375rem] whitespace-pre-wrap leading-relaxed sm:text-sm sm:leading-relaxed ${
                       m.role === "user"
                         ? "bg-[var(--accent)] text-white"
                         : "bg-[var(--bg)] text-[var(--ink)]"
@@ -198,7 +198,7 @@ export default function PortfolioChat() {
                 </div>
               ))}
               {isBusy && (
-                <div className="mt-2 text-sm text-[var(--muted)]">
+                <div className="mt-2 text-[0.9375rem] text-[var(--muted)] sm:text-sm">
                   Thinking...
                 </div>
               )}
@@ -218,13 +218,13 @@ export default function PortfolioChat() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="e.g., What did you do at Wells Fargo?"
-                className="min-w-0 flex-1 rounded border border-[var(--border)] bg-[var(--bg-elevated)] p-2.5 text-sm text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none focus:ring-1 focus:ring-[var(--accent)] disabled:bg-[var(--bg)] disabled:text-[var(--muted)]"
+                className="min-w-0 flex-1 rounded border border-[var(--border)] bg-[var(--bg-elevated)] p-2.5 text-base text-[var(--ink)] sm:text-sm focus:border-[var(--accent)] focus:outline-none focus:ring-1 focus:ring-[var(--accent)] disabled:bg-[var(--bg)] disabled:text-[var(--muted)]"
                 disabled={isBusy || rateLimitReached}
               />
               <button
                 type="submit"
                 disabled={isBusy || rateLimitReached}
-                className="shrink-0 rounded bg-[var(--accent)] px-4 py-2 text-sm text-white transition-colors hover:bg-[var(--accent-hover)] disabled:opacity-50"
+                className="min-h-[44px] shrink-0 rounded bg-[var(--accent)] px-4 py-2 text-[0.9375rem] text-white active:bg-[var(--accent-hover)] sm:min-h-0 sm:text-sm transition-colors hover:bg-[var(--accent-hover)] disabled:opacity-50"
               >
                 Send
               </button>

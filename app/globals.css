@@ -41,6 +41,15 @@ body {
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 4.5rem;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Touch: no grey flash on tap, no double-tap zoom delay; :active styles give feedback instead */
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
 @layer components {
@@ -50,12 +59,12 @@ html {
   }
 
   .section {
-    @apply w-full border-t border-[var(--border)] py-20 sm:py-24;
+    @apply w-full border-t border-[var(--border)] py-14 sm:py-24;
   }
 
   /* ---------- Section header: label → title → lead ---------- */
   .section-label {
-    @apply mb-4 text-xs font-medium uppercase tracking-[0.16em] text-[var(--accent)];
+    @apply mb-4 text-[0.8125rem] font-medium uppercase tracking-[0.16em] text-[var(--accent)] sm:text-xs;
   }
 
   .section-title {
@@ -67,7 +76,7 @@ html {
   }
 
   .section-header {
-    @apply mb-12 sm:mb-16;
+    @apply mb-10 sm:mb-16;
   }
 
   /* ---------- Type ---------- */
@@ -76,7 +85,7 @@ html {
   }
 
   .meta {
-    @apply text-xs font-medium uppercase tracking-[0.12em] text-[var(--muted)];
+    @apply text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-[var(--muted)] sm:text-xs;
   }
 
   .prose-block {
@@ -115,7 +124,7 @@ html {
   }
 
   .bullet-list > li {
-    @apply relative pl-5 text-sm leading-relaxed text-[var(--muted)] sm:text-base;
+    @apply relative pl-5 text-base leading-relaxed text-[var(--muted)] sm:leading-6;
   }
 
   .bullet-list > li::before {
@@ -130,7 +139,7 @@ html {
 
   /* ---------- Chips ---------- */
   .chip {
-    @apply inline-block rounded-[var(--radius)] border border-[var(--border)] px-2 py-0.5 text-xs text-[var(--muted)] sm:text-[0.8125rem];
+    @apply inline-block rounded-[var(--radius)] border border-[var(--border)] px-2 py-1 text-[0.8125rem] leading-4 text-[var(--muted)] sm:py-0.5;
   }
 
   /* ---------- Buttons ---------- */
@@ -139,26 +148,26 @@ html {
   }
 
   .btn-primary {
-    @apply btn border border-[var(--accent)] bg-[var(--accent)] text-white hover:border-[var(--accent-hover)] hover:bg-[var(--accent-hover)];
+    @apply btn border border-[var(--accent)] bg-[var(--accent)] text-white hover:border-[var(--accent-hover)] hover:bg-[var(--accent-hover)] active:border-[var(--accent-hover)] active:bg-[var(--accent-hover)];
   }
 
   /* Ghost on light surfaces: teal text is the loud part, border whispers */
   .btn-ghost {
-    @apply btn border border-[var(--accent-border)] bg-transparent text-[var(--accent)] hover:border-[var(--accent)] hover:bg-[var(--accent-soft)];
+    @apply btn border border-[var(--accent-border)] bg-transparent text-[var(--accent)] hover:border-[var(--accent)] hover:bg-[var(--accent-soft)] active:border-[var(--accent)] active:bg-[var(--accent-soft)];
   }
 
   /* Ghost on the dark hero */
   .btn-ghost-dark {
-    @apply btn border border-[var(--accent-border)] bg-transparent text-[var(--hero-ink)] hover:border-[var(--accent)] hover:bg-white/5 focus-visible:ring-offset-[var(--hero-bg)];
+    @apply btn border border-[var(--accent-border)] bg-transparent text-[var(--hero-ink)] hover:border-[var(--accent)] hover:bg-white/5 active:border-[var(--accent)] active:bg-white/5 focus-visible:ring-offset-[var(--hero-bg)];
   }
 
   /* ---------- Links ---------- */
   .link-accent {
-    @apply text-[var(--accent)] transition-colors duration-200 hover:text-[var(--accent-hover)];
+    @apply text-[var(--accent)] transition-colors duration-200 hover:text-[var(--accent-hover)] active:text-[var(--accent-hover)];
   }
 
   .link-chevron {
-    @apply inline-flex items-center gap-1 text-sm text-[var(--accent)] transition-colors duration-200 hover:text-[var(--accent-hover)];
+    @apply inline-flex min-h-[44px] items-center gap-1 text-[0.9375rem] text-[var(--accent)] transition-colors duration-200 hover:text-[var(--accent-hover)] active:text-[var(--accent-hover)] sm:min-h-0 sm:text-sm;
   }
 
   .link-chevron::after {
@@ -167,8 +176,10 @@ html {
     transition: transform 0.2s ease-out;
   }
 
-  .link-chevron:hover::after {
-    transform: translateX(2px);
+  @media (hover: hover) {
+    .link-chevron:hover::after {
+      transform: translateX(2px);
+    }
   }
 }
 
@@ -208,6 +219,22 @@ html {
   animation: hero-fade 0.6s ease-out 0.2s both;
 }
 
+/* Mobile nav panel */
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.menu-animate {
+  animation: menu-in 0.2s ease-out both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -222,7 +249,8 @@ html {
 
   .hero-animate,
   .hero-animate-delay,
-  .hero-animate-delay-2 {
+  .hero-animate-delay-2,
+  .menu-animate {
     animation: none;
   }
 }

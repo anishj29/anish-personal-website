@@ -23,9 +23,9 @@ export default function Home() {
       <section
         id="hero"
         aria-label="Introduction"
-        className="relative flex min-h-[min(88vh,820px)] w-full items-center bg-[var(--hero-bg)] pt-16"
+        className="relative flex min-h-[min(88svh,820px)] w-full items-center bg-[var(--hero-bg)] pt-16"
       >
-        <div className="container-page grid grid-cols-1 items-center gap-12 py-16 md:grid-cols-[1.2fr_0.8fr] md:gap-16 lg:py-24">
+        <div className="container-page grid grid-cols-1 items-center gap-10 py-12 sm:gap-12 sm:py-16 md:grid-cols-[1.2fr_0.8fr] md:gap-16 lg:py-24">
           <div>
             <p className="hero-animate section-label">
               Rutgers CS · Graduating {intro.graduation}
@@ -38,7 +38,7 @@ export default function Home() {
               Most recently a SWE Intern at Wells Fargo on AI-driven workforce
               forecasting. Seeking full-time software engineering roles.
             </p>
-            <div className="hero-animate-delay-2 mt-9 flex flex-wrap gap-2">
+            <div className="hero-animate-delay-2 mt-8 grid grid-cols-1 gap-2 min-[400px]:flex min-[400px]:flex-wrap sm:mt-9">
               <a href="#experience" className="btn-primary">
                 View experience
               </a>
@@ -56,7 +56,7 @@ export default function Home() {
             </ChatTrigger>
           </div>
 
-          <div className="hero-animate-delay-2 mx-auto w-full max-w-sm md:max-w-none">
+          <div className="hero-animate-delay-2 mx-auto w-full max-w-[18rem] sm:max-w-sm md:max-w-none">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={PHOTO_URL}
