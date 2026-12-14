@@ -11,6 +11,7 @@ const NAV_LINKS = [
   { href: "#projects", label: "Projects" },
   { href: "#education", label: "Education" },
   { href: "#about", label: "About" },
+  { href: "#contact", label: "Contact" },
 ] as const;
 
 const MENU_ID = "mobile-nav-menu";
@@ -184,7 +185,7 @@ export default function Nav() {
                   className={`flex min-h-[52px] items-center border-b text-lg transition-colors duration-200 ${
                     onLight
                       ? "border-[var(--border)] text-[var(--ink)] active:text-[var(--accent)]"
-                      : "border-[var(--hero-border)] text-[var(--hero-ink)] active:text-[var(--accent)]"
+                      : "border-[var(--hero-border)] text-[var(--hero-ink)] active:text-[var(--accent-on-dark)]"
                   }`}
                 >
                   {link.label}

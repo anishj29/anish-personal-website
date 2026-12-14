@@ -4,14 +4,20 @@
     "period": "May 2026 - August 2026",
     "company": "Wells Fargo",
     "position": "SWE Intern",
-    "description": "Built the data and inputs dashboard for an AI-driven workforce forecasting platform in Enterprise Functions Technology, serving the CFO organization and used for headcount planning across all lines of business (Angular, Java/Spring Boot, SQL).",
-    "additionalDescription": "Exposed weekly batch ingestion health across 6 source systems including Workday, surfacing job status for the pipelines feeding the in-house forecasting engine and its AI-generated insights layer.",
-    "thirdDescription": "Provided executive stakeholders direct visibility into why a run failed or degraded, replacing ad hoc SQL checks previously required to answer questions about data reliability behind published forecasts.",
-    "fourthDescription": "Developed the backend service for a drilldown feature in the Base Forecast dashboard that decomposes each aggregated line item into the dynamic drivers producing it, letting analysts trace a forecast figure back to its underlying factors.",
-    "fifthDescription": "Authored 40+ Playwright end-to-end tests covering full dashboard functionality across the AI-driven workforce forecasting platform, protecting core user flows through UAT releases.",
-    "sixthDescription": "Leveraged GitHub Copilot and internal AI agents to accelerate development workflows and rapidly ship enterprise features.",
+    "description": "Built the data and inputs dashboard for an AI-driven workforce forecasting platform in Enterprise Functions Technology, serving the CFO organization and used for headcount planning across all lines of business.",
+    "additionalDescription": "Developed the backend service for a drilldown feature in the Base Forecast dashboard that decomposes each aggregated line item into the dynamic drivers producing it, letting analysts trace a forecast figure back to its underlying factors.",
+    "thirdDescription": "Surfaced weekly batch ingestion health across 6 source systems including Workday, giving executive stakeholders direct visibility into why a run failed or degraded and replacing ad hoc SQL checks.",
+    "fourthDescription": "Authored 40+ Playwright end-to-end tests covering full dashboard functionality across the AI-driven workforce forecasting platform, protecting core user flows through UAT releases.",
     "color": "blue",
-    "category": "Full-Stack"
+    "category": "Full-Stack",
+    "featured": true,
+    "techStack": [
+      "Angular",
+      "Java",
+      "Spring Boot",
+      "SQL",
+      "Playwright"
+    ]
   },
   {
     "id": 2,
@@ -23,7 +29,15 @@
     "thirdDescription": "Cut QA time by 60% by partnering with engineers and analysts to deploy AI-powered validation tools, accelerating reporting timelines and data integrity for plant operations.",
     "fourthDescription": "Built a lakehouse pipeline on AWS using S3, Glue (PySpark), Athena, and Redshift with schema evolution and partition projection, enabling scalable, interactive queries across millions of electric utility data points.",
     "color": "blue",
-    "category": "Backend"
+    "category": "Backend",
+    "featured": true,
+    "techStack": [
+      "Python",
+      "SQL",
+      "AWS",
+      "PySpark",
+      "Selenium"
+    ]
   },
   {
     "id": 3,
@@ -45,17 +59,31 @@
     "additionalDescription": "Integrated Ethers.js to interface with Axial smart contracts, partnering with leadership in Agile sprints to align design",
     "thirdDescription": "Collaborated with backend engineers to optimize API integration and data handling, reducing response times by 15%",
     "color": "green",
-    "category": "Frontend"
+    "category": "Frontend",
+    "featured": true,
+    "techStack": [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "Tailwind CSS",
+      "Ethers.js"
+    ]
   },
   {
     "id": 5,
     "period": "December 2021 - May 2024",
     "company": "Fiverr",
     "position": "Freelance Full-Stack Web Developer",
-    "description": "Developed university-level projects including a book catalog and coding prep platform using Vue.js, JavaScript, HTML, and CSS.",
+    "description": "Delivered 15+ production-ready websites for 20+ clients, including an AI-based book analysis catalog and a coding interview prep platform, using Vue.js, JavaScript, HTML, and CSS.",
     "additionalDescription": "Researched and applied effective marketing strategies to secure project requests.",
     "color": "red",
-    "category": "Full-Stack"
+    "category": "Full-Stack",
+    "techStack": [
+      "Vue.js",
+      "JavaScript",
+      "HTML",
+      "CSS"
+    ]
   },
   {
     "id": 6,
@@ -66,7 +94,13 @@
     "additionalDescription": "Increased site traffic by 30% by revamping Vact’s website using modern design principles in WordPress.",
     "thirdDescription": "Led a user testing team of 10+ testers, gathering feedback from 50+ users to refine app features and improve UX design.",
     "color": "yellow",
-    "category": "CTO"
+    "category": "CTO",
+    "techStack": [
+      "Dart",
+      "Flutter",
+      "AWS",
+      "WordPress"
+    ]
   },
   {
     "id": 7,
@@ -75,6 +109,14 @@
     "position": "Frontend Web Developer",
     "description": "Shipped 4 major features for AI-driven standardized test prep platform using Vue.js, Node.js, Tailwind, and Python, designed mockups for new features using Figma and cut QA time by 20% by streamlining testing workflows using Postman.",
     "color": "indigo",
-    "category": "Frontend"
+    "category": "Frontend",
+    "techStack": [
+      "Vue.js",
+      "Node.js",
+      "Tailwind CSS",
+      "Python",
+      "Figma",
+      "Postman"
+    ]
   }
 ]

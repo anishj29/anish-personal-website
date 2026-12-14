@@ -1,25 +1,16 @@
 import projectsData from "../data/projects.json";
 import introData from "../data/intro.json";
-import type { IntroData, ProjectEntry } from "../types/content";
+import awardsData from "../data/awards.json";
+import type { AwardEntry, IntroData, ProjectEntry } from "../types/content";
 import ChatTrigger from "./chat-trigger";
+import TechChips from "./tech-chips";
 
 const projects = projectsData as ProjectEntry[];
 const intro = introData as IntroData;
+const awards = awardsData as AwardEntry[];
 
 const featured = projects.find((p) => p.featured);
 const others = projects.filter((p) => !p.featured);
-
-function TechChips({ items }: { items: string[] }) {
-  return (
-    <ul className="flex flex-wrap gap-1.5" aria-label="Tech stack">
-      {items.map((tech) => (
-        <li key={tech} className="chip">
-          {tech}
-        </li>
-      ))}
-    </ul>
-  );
-}
 
 /**
  * Screenshot strip for the featured project. Set `image` on the featured
@@ -166,12 +157,34 @@ export default function Projects() {
           <p className="section-label">Projects</p>
           <h2 className="section-title">Built and shipped</h2>
           <p className="section-lead">
-            Products I&apos;ve designed and built end to end, from AI-powered web
-            apps to mobile AR.
+            Products I&apos;ve built solo and with teams, from AI-powered web apps
+            to mobile AR.
           </p>
         </header>
 
         {featured && <FeaturedProject project={featured} />}
+
+        {awards.length > 0 && (
+          <div className="mt-16 sm:mt-24">
+            <h3 className="meta mb-8">Awards</h3>
+            {awards.map((award) => (
+              <article
+                key={award.title}
+                className="grid grid-cols-1 gap-4 border-l-2 border-[var(--accent)] pl-5 sm:pl-8 md:grid-cols-[1fr_1.4fr] md:gap-10"
+              >
+                <h4 className="item-title">{award.title}</h4>
+                <div>
+                  <p className="text-base leading-relaxed text-[var(--muted)] sm:leading-6">
+                    {award.description}
+                  </p>
+                  <div className="mt-4">
+                    <TechChips items={award.techStack} />
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
 
         {others.length > 0 && (
           <div className="mt-16 sm:mt-24">

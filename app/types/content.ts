@@ -41,8 +41,22 @@ export interface ExperienceEntry {
   fourthDescription?: string;
   fifthDescription?: string;
   sixthDescription?: string;
+  techStack?: string[];
+  /** Featured roles are shown in full; the rest collapse under "Earlier experience". */
+  featured?: boolean;
   color: AccentColor;
   category: string;
+}
+
+export interface SkillGroup {
+  label: string;
+  items: string[];
+}
+
+export interface AwardEntry {
+  title: string;
+  description: string;
+  techStack: string[];
 }
 
 export interface ProjectLink {

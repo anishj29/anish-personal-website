@@ -1,0 +1,7 @@
+[
+  {
+    "title": "1st place, HackRU 2024",
+    "description": "Rutgers hackathon. Our team built a heat-map web app analyzing the overlap between poverty and pollution data.",
+    "techStack": ["React", "Node.js", "Python", "MongoDB"]
+  }
+]

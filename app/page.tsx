@@ -2,6 +2,7 @@ import Nav from "./components/nav";
 import Intro from "./components/intro";
 import Education from "./components/education";
 import Experience from "./components/experience";
+import Skills from "./components/skills";
 import Projects from "./components/projects";
 import Footer from "./components/footer";
 import Volunteer from "./components/volunteer";
@@ -27,7 +28,7 @@ export default function Home() {
       >
         <div className="container-page grid grid-cols-1 items-center gap-10 py-12 sm:gap-12 sm:py-16 md:grid-cols-[1.2fr_0.8fr] md:gap-16 lg:py-24">
           <div>
-            <p className="hero-animate section-label">
+            <p className="hero-animate section-label text-[var(--accent-on-dark)]">
               Rutgers CS · Graduating {intro.graduation}
             </p>
             <h1 className="hero-animate-delay font-display text-5xl font-light leading-[1.03] tracking-[-0.025em] text-[var(--hero-ink)] sm:text-6xl md:text-7xl">
@@ -51,9 +52,27 @@ export default function Home() {
                 Download resume
               </a>
             </div>
-            <ChatTrigger className="hero-animate-delay-2 link-chevron mt-6 text-[var(--hero-muted)] hover:text-[var(--hero-ink)]">
-              Ask my AI clone about my experience
-            </ChatTrigger>
+            <div className="hero-animate-delay-2 mt-6 flex flex-wrap gap-x-6 gap-y-1 sm:gap-y-2">
+              <a
+                href={intro.github.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-chevron text-[var(--hero-muted)] hover:text-[var(--hero-ink)]"
+              >
+                GitHub
+              </a>
+              <a
+                href={intro.linkedin.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-chevron text-[var(--hero-muted)] hover:text-[var(--hero-ink)]"
+              >
+                LinkedIn
+              </a>
+              <ChatTrigger className="link-chevron text-[var(--hero-muted)] hover:text-[var(--hero-ink)]">
+                Ask my AI clone about my experience
+              </ChatTrigger>
+            </div>
           </div>
 
           <div className="hero-animate-delay-2 mx-auto w-full max-w-[18rem] sm:max-w-sm md:max-w-none">
@@ -69,6 +88,7 @@ export default function Home() {
 
       <main>
         <Experience />
+        <Skills />
         <Projects />
         <Education />
         <Intro />

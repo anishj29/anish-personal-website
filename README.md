@@ -22,14 +22,15 @@ I'm a Computer Science student at Rutgers University–New Brunswick, graduating
 | Vact | Co-Founder & Technology Lead | Jan 2022 – Dec 2022 |
 | Ensemble Education | Frontend Web Developer | Nov 2020 – May 2021 |
 
-I've also volunteered as Director of Technology and Policy at [Snuggles for Children](https://snugglesforchildren.org/) since September 2020.
+I've also volunteered as Director of Technology and Policy at Snuggles for Children since September 2020.
 
-### Projects
+### Projects and awards
 
-- **[Compound AI](https://www.usecompound.dev/)** (featured): a trading-focused platform with 40+ active users that generates personalized investment plans. I co-build it, focusing on the retrieval pipeline and guardrails. React, Python, Gemini, Tailwind CSS.
+- **[Compound AI](https://www.usecompound.dev/)** (featured): a trading-focused platform with 40+ active users that generates personalized investment plans. I co-build it, focusing on the retrieval pipeline and the guardrails that cut hallucinations by 18%. React, Python, Gemini, Tailwind CSS.
 - **[Rememb-AR](https://devpost.com/software/rememb-ar)**: an iOS AR app, built at HackPrinceton, that helps people with Alzheimer's reconnect with memories. Swift, ARKit, Firebase, Gemini, Python.
 - **[PDF Library](https://pdf-library.vercel.app/)**: an online library for high school students with annotation and chapter summaries. Vue, Bootstrap, Firebase.
 - **Personal Website**: this repository.
+- **1st place, HackRU 2024**: a heat-map web app analyzing the overlap between poverty and pollution data.
 
 ## Tech stack
 
@@ -37,7 +38,7 @@ I've also volunteered as Director of Technology and Policy at [Snuggles for Chil
 |------|------------|
 | Framework | Next.js 15 (App Router), React 18, TypeScript |
 | Styling | Tailwind CSS 3.4, with design tokens and custom styles in `app/globals.css` |
-| Fonts | Newsreader (display) and IBM Plex Sans (body) via `next/font/google` |
+| Fonts | Newsreader (display) and IBM Plex Sans (body) self-hosted in `app/fonts/` via `next/font/local` |
 | AI chat | Vercel AI SDK 6, Gemini 2.5 Flash, `gemini-embedding-001` |
 | Vector search | Pinecone |
 | Rate limiting | `@upstash/ratelimit` with `@vercel/kv` |
@@ -98,13 +99,17 @@ Chunks are overwritten by position. If a new resume produces fewer chunks than t
 |---------|---------------|
 | Name, graduation date, links, About text | `app/data/intro.json` |
 | Experience | `app/data/experience.json` |
+| Skills | `app/data/skills.json` |
 | Projects | `app/data/projects.json` |
+| Awards | `app/data/awards.json` |
 | Education | `app/data/education.json` |
 | Volunteer work | `app/components/volunteer.tsx` |
 | Hero text and photo | `app/page.tsx` |
+| Contact message | `app/components/footer.tsx` |
 | Page title and description | `app/layout.tsx` |
+| Link preview image | `app/opengraph-image.tsx` |
 
-In `projects.json`, the project marked `"featured": true` gets the large showcase card. The site's resume links point to the PDF in S3, so upload new versions there and then re-index the chat. The About me section of this README is maintained by hand.
+In `projects.json`, the project marked `"featured": true` gets the large showcase card. In `experience.json`, roles marked `"featured": true` are shown in full and the rest collapse under "Earlier experience". The site's resume links point to the PDF in S3, so upload new versions there and then re-index the chat. The About me section of this README is maintained by hand.
 
 ## Project structure
 
@@ -113,10 +118,12 @@ app/
 ├── api/chat/route.ts   # Chat endpoint: rate limiting, retrieval, streaming
 ├── components/         # Page sections, navigation, and chat widget
 ├── data/               # Site content as JSON
+├── fonts/              # Self-hosted font files
 ├── hooks/              # Scroll-reveal hook
 ├── types/              # Shared TypeScript types
 ├── globals.css         # Design tokens and custom styles
 ├── layout.tsx          # Root layout, fonts, metadata, analytics
+├── opengraph-image.tsx # Link preview image
 └── page.tsx            # Home page
 scripts/
 └── ingest.ts           # Indexes the resume in Pinecone

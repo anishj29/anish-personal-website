@@ -54,6 +54,12 @@ function isRateLimitError(error: Error | undefined | null): boolean {
   }
 }
 
+const STARTER_QUESTIONS = [
+  "What did you build at PSEG?",
+  "What's your experience with AWS?",
+  "What projects have you worked on?",
+];
+
 export default function PortfolioChat() {
   const [open, setOpen] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -175,9 +181,25 @@ export default function PortfolioChat() {
 
             <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain border-b border-[var(--border)] pb-3">
               {messages.length === 0 && (
-                <p className="text-[0.9375rem] italic text-[var(--muted)] sm:text-sm">
-                  Ask me about my experience or projects...
-                </p>
+                <div>
+                  <p className="text-[0.9375rem] text-[var(--muted)] sm:text-sm">
+                    Ask me about my experience or projects, or start with one of
+                    these:
+                  </p>
+                  <div className="mt-3 flex flex-col items-start gap-2">
+                    {STARTER_QUESTIONS.map((question) => (
+                      <button
+                        key={question}
+                        type="button"
+                        disabled={isBusy || rateLimitReached}
+                        onClick={() => sendMessage({ text: question })}
+                        className="min-h-[44px] rounded border border-[var(--accent-border)] px-3 py-2 text-left text-[0.9375rem] text-[var(--accent)] transition-colors hover:bg-[var(--accent-soft)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] disabled:opacity-50 sm:min-h-0 sm:text-sm"
+                      >
+                        {question}
+                      </button>
+                    ))}
+                  </div>
+                </div>
               )}
               {messages.map((m) => (
                 <div
@@ -217,7 +239,7 @@ export default function PortfolioChat() {
                 ref={inputRef}
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder="e.g., What did you do at Wells Fargo?"
+                placeholder="Type a question"
                 className="min-w-0 flex-1 rounded border border-[var(--border)] bg-[var(--bg-elevated)] p-2.5 text-base text-[var(--ink)] sm:text-sm focus:border-[var(--accent)] focus:outline-none focus:ring-1 focus:ring-[var(--accent)] disabled:bg-[var(--bg)] disabled:text-[var(--muted)]"
                 disabled={isBusy || rateLimitReached}
               />

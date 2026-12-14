@@ -3,12 +3,13 @@
 @tailwind utilities;
 
 :root {
-  /* Palette (unchanged) */
+  /* Palette. --accent meets 4.5:1 on light surfaces; use --accent-on-dark for text on --hero-bg */
   --bg: #f4f6f8;
   --bg-elevated: #ffffff;
   --ink: #12161c;
   --muted: #5c6775;
-  --accent: #3b82a0;
+  --accent: #32728e;
+  --accent-on-dark: #5aa3c2;
   --accent-soft: #e6f1f5;
   --border: #d8dee6;
   --hero-bg: #0e1218;
@@ -16,7 +17,7 @@
   --hero-muted: #9aa5b3;
 
   /* Derived from the palette: hover states and hairline accent borders */
-  --accent-hover: #32728e;
+  --accent-hover: #285d75;
   --accent-border: rgba(59, 130, 160, 0.45);
   --accent-border-soft: rgba(59, 130, 160, 0.25);
   --hero-border: rgba(242, 245, 247, 0.1);

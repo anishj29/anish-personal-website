@@ -3,19 +3,19 @@
     "name": "Compound AI",
     "featured": true,
     "tagline": "AI investment planning, grounded in real market data.",
-    "description": "A trading-focused platform that generates personalized investment plans and financial insights. I co-build it, with most of my work on the retrieval pipeline and guardrails layer that keep the AI's recommendations grounded and explainable.",
+    "description": "A trading-focused platform that generates personalized investment plans and financial insights. I co-build it, with most of my work on the retrieval pipeline and the guardrails layer, which cut the AI's hallucination rate by 18% and keeps recommendations grounded and explainable.",
     "highlights": [
       {
         "label": "Active users",
         "value": "40+"
       },
       {
-        "label": "My role",
-        "value": "Co-builder"
+        "label": "Hallucinations",
+        "value": "18% fewer"
       },
       {
-        "label": "Focus",
-        "value": "Retrieval & guardrails"
+        "label": "My role",
+        "value": "Co-builder"
       }
     ],
     "techStack": [

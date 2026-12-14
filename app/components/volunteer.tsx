@@ -39,15 +39,6 @@ export default function Volunteer() {
                 program, winning $120,000 in ad credits.
               </li>
             </ul>
-
-            <a
-              href="https://snugglesforchildren.org/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="link-chevron mt-6"
-            >
-              Visit Snuggles for Children
-            </a>
           </article>
         </div>
       </div>

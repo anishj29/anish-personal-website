@@ -1,0 +1,18 @@
+[
+  {
+    "label": "Languages",
+    "items": ["Python", "Java", "TypeScript", "JavaScript", "SQL", "C/C++", "HTML/CSS"]
+  },
+  {
+    "label": "Frameworks",
+    "items": ["React", "Next.js", "Angular", "Spring Boot", "Node.js", "Vue.js", "Tailwind CSS"]
+  },
+  {
+    "label": "Cloud & data",
+    "items": ["AWS (Glue, Athena, Redshift, EC2, Lambda)", "PySpark", "MongoDB", "Redis", "Firebase"]
+  },
+  {
+    "label": "Testing & tools",
+    "items": ["Playwright", "Selenium", "Docker", "Git", "Jenkins", "Linux", "Postman", "Figma"]
+  }
+]
