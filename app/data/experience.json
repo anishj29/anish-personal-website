@@ -7,7 +7,7 @@
     "description": "Built the data and inputs dashboard for an AI-driven workforce forecasting platform in Enterprise Functions Technology, serving the CFO organization and used for headcount planning across all lines of business (Angular, Java/Spring Boot, SQL).",
     "additionalDescription": "Exposed weekly batch ingestion health across 6 source systems including Workday, surfacing job status for the pipelines feeding the in-house forecasting engine and its AI-generated insights layer.",
     "thirdDescription": "Provided executive stakeholders direct visibility into why a run failed or degraded, replacing ad hoc SQL checks previously required to answer questions about data reliability behind published forecasts.",
-    "fourthDescription": "Developing the backend service for a drilldown feature in the Base Forecast dashboard that decomposes each aggregated line item into the dynamic drivers producing it, letting analysts trace a forecast figure back to its underlying factors.",
+    "fourthDescription": "Developed the backend service for a drilldown feature in the Base Forecast dashboard that decomposes each aggregated line item into the dynamic drivers producing it, letting analysts trace a forecast figure back to its underlying factors.",
     "fifthDescription": "Authored 40+ Playwright end-to-end tests covering full dashboard functionality across the AI-driven workforce forecasting platform, protecting core user flows through UAT releases.",
     "sixthDescription": "Leveraged GitHub Copilot and internal AI agents to accelerate development workflows and rapidly ship enterprise features.",
     "color": "blue",

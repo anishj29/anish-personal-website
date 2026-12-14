@@ -1,155 +1,127 @@
 # Anish Jha — Personal Website
 
-A single-page personal portfolio built with Next.js. The site showcases education, experience, volunteer work, and projects, with an interactive 3D hero section and static content loaded from JSON files.
+**Live site: [anishjha.dev](https://anishjha.dev)**
 
-## Tech Stack
+The source for my personal portfolio: a single-page Next.js site covering my experience, projects, education, and volunteer work, plus an AI chat that answers questions about my background from my resume.
 
-### 1. UI
+## About me
 
-| Technology | Role |
-|------------|------|
-| [Tailwind CSS](https://tailwindcss.com/) 3.4 | Utility-first styling, layouts, and responsive breakpoints |
-| [Newsreader](https://fonts.google.com/specimen/Newsreader) + [IBM Plex Sans](https://fonts.google.com/specimen/IBM+Plex+Sans) | Display and UI fonts via `next/font/google` |
-| Custom CSS | Design tokens, timeline, scroll reveal in `app/globals.css` |
+I'm a Computer Science student at Rutgers University–New Brunswick, graduating May 2027, with minors in Data Science and Business Administration. I'm a full-stack engineer working mostly in Python, Java, TypeScript, and React, and I'm looking for full-time software engineering roles.
 
-### 2. Frontend
+[Resume](https://anish-jha-personal-site.s3.us-east-1.amazonaws.com/Anish_Jha_Resume.pdf) · [LinkedIn](https://www.linkedin.com/in/anishjha1) · [GitHub](https://github.com/anishj29) · [Email](mailto:anishj2900@gmail.com)
 
-| Technology | Role |
-|------------|------|
-| [Next.js](https://nextjs.org/) 15.1 | App Router, SSR/SSG, routing, and production builds |
-| [React](https://react.dev/) 18 | UI components (client components with `"use client"`) |
-| TypeScript | Application code (`.ts` / `.tsx` files) |
-| [PostCSS](https://postcss.org/) | Processes Tailwind via `postcss.config.mjs` |
-| Static JSON | Content for education and experience in `app/data/` |
-| Path aliases | `@/*` maps to `./*` (see `tsconfig.json`) |
+### Experience
 
-### 3. Backend
+| Company | Role | Dates |
+|---------|------|-------|
+| Wells Fargo | SWE Intern | May 2026 – Aug 2026 |
+| PSEG | IT Intern | Jun 2025 – Aug 2025 |
+| Nao Now | Operations Intern | May 2024 – Sep 2024 |
+| Movement Labs | Frontend Web Developer Intern | Jun 2024 – Aug 2024 |
+| Fiverr | Freelance Full-Stack Web Developer | Dec 2021 – May 2024 |
+| Vact | Co-Founder & Technology Lead | Jan 2022 – Dec 2022 |
+| Ensemble Education | Frontend Web Developer | Nov 2020 – May 2021 |
 
-This project does **not** run a separate backend service. Server responsibilities are handled entirely by Next.js:
+I've also volunteered as Director of Technology and Policy at [Snuggles for Children](https://snugglesforchildren.org/) since September 2020.
 
-- **No separate backend service**: Server responsibilities are handled by Next.js App Router
-- **API route**: `app/api/chat` powers the portfolio chat widget (RAG over resume embeddings)
+### Projects
 
-**External services** (not run locally):
+- **[Compound AI](https://www.usecompound.dev/)** (featured): a trading-focused platform with 40+ active users that generates personalized investment plans. I co-build it, focusing on the retrieval pipeline and guardrails. React, Python, Gemini, Tailwind CSS.
+- **[Rememb-AR](https://devpost.com/software/rememb-ar)**: an iOS AR app, built at HackPrinceton, that helps people with Alzheimer's reconnect with memories. Swift, ARKit, Firebase, Gemini, Python.
+- **[PDF Library](https://pdf-library.vercel.app/)**: an online library for high school students with annotation and chapter summaries. Vue, Bootstrap, Firebase.
+- **Personal Website**: this repository.
 
-- **AWS S3** — profile image, resume PDF, and other media (`anish-jha-personal-site.s3.us-east-1.amazonaws.com`)
-- **Pinecone / Google AI / Vercel KV** — power the portfolio chat RAG API when configured via env vars
+## Tech stack
 
-### 4. Database
+| Area | Technology |
+|------|------------|
+| Framework | Next.js 15 (App Router), React 18, TypeScript |
+| Styling | Tailwind CSS 3.4, with design tokens and custom styles in `app/globals.css` |
+| Fonts | Newsreader (display) and IBM Plex Sans (body) via `next/font/google` |
+| AI chat | Vercel AI SDK 6, Gemini 2.5 Flash, `gemini-embedding-001` |
+| Vector search | Pinecone |
+| Rate limiting | `@upstash/ratelimit` with `@vercel/kv` |
+| Media | AWS S3 (profile photo, resume PDF, project screenshot) |
+| Hosting and analytics | Vercel, Vercel Analytics |
 
-There is **no database** in this project. All structured content is stored as static JSON files:
+## Getting started
 
-- `app/data/education.json`
-- `app/data/experience.json`
-
-Project and volunteer content is defined inline in their respective components. To update site content, edit these files and redeploy (or refresh in development).
-
----
-
-## Prerequisites
-
-- **Node.js** 18.18 or later (required for Next.js 15)
-- **npm** (comes with Node.js), or an alternative package manager (`yarn`, `pnpm`, `bun`)
-
----
-
-## Running the Project
-
-This is a **single application** — there is only one service to install and run. UI, frontend, and server logic all live in the same Next.js process.
-
-### Install dependencies
-
-From the repository root:
+You need Node.js 24 (see `.nvmrc`) and npm.
 
 ```bash
 npm install
-```
-
-### Development (hot reload)
-
-```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser. The page reloads automatically when you change files under `app/`.
+Open [http://localhost:3000](http://localhost:3000). The portfolio pages work without any configuration; only the chat needs the environment variables below.
 
-### Production build
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start the development server with hot reload |
+| `npm run build` | Create a production build |
+| `npm start` | Serve the production build |
 
-```bash
-npm run build
-```
+There is also an `npm run lint` script, but ESLint is not set up yet, so it opens a setup prompt instead of linting.
 
-### Production server
+### Environment variables
 
-After a successful build:
+To use the chat, put these in a `.env` file at the repository root. Git ignores it.
 
-```bash
-npm start
-```
+| Variable | Used for |
+|----------|----------|
+| `GOOGLE_GENERATIVE_AI_API_KEY` | Gemini responses and embeddings |
+| `PINECONE_API_KEY` | Pinecone access |
+| `PINECONE_INDEX_NAME` | Pinecone index holding the resume embeddings (768 dimensions) |
+| `KV_REST_API_URL` | Redis store for rate limiting |
+| `KV_REST_API_TOKEN` | Redis store for rate limiting |
+| `RESUME_URL` | Resume PDF to index (ingest script only) |
 
-Serves the optimized production build at [http://localhost:3000](http://localhost:3000).
+## How the chat works
 
-### Lint
+1. `scripts/ingest.ts` downloads the resume PDF, splits it into chunks, embeds them, and stores them in Pinecone.
+2. When a visitor asks a question, `app/api/chat/route.ts` embeds it and retrieves the three closest chunks.
+3. Gemini streams back an answer, instructed to use only those chunks.
 
-```bash
-npm run lint
-```
+Requests are limited to 5 per minute per IP address.
 
-Runs [ESLint](https://eslint.org/) with Next.js defaults.
-
-### Run everything collectively
-
-For local development, **`npm install`** once, then **`npm run dev`** — that is the full stack. No separate UI server, API server, or database process is required.
-
-For production-like local testing:
-
-```bash
-npm install
-npm run build
-npm start
-```
-
-### npm scripts reference
-
-| Script | Command | Description |
-|--------|---------|-------------|
-| `dev` | `next dev` | Development server with hot reload |
-| `build` | `next build` | Create an optimized production build |
-| `start` | `next start` | Serve the production build |
-| `lint` | `next lint` | Run ESLint |
-
-Equivalent commands with other package managers:
+To index the resume, or re-index it after an update:
 
 ```bash
-# yarn
-yarn install && yarn dev
-
-# pnpm
-pnpm install && pnpm dev
-
-# bun
-bun install && bun dev
+npx tsx scripts/ingest.ts
 ```
 
----
+Chunks are overwritten by position. If a new resume produces fewer chunks than the last one, clear the old records from Pinecone first so the chat doesn't use outdated text.
 
-## Project Structure
+## Updating content
+
+| Content | Where to edit |
+|---------|---------------|
+| Name, graduation date, links, About text | `app/data/intro.json` |
+| Experience | `app/data/experience.json` |
+| Projects | `app/data/projects.json` |
+| Education | `app/data/education.json` |
+| Volunteer work | `app/components/volunteer.tsx` |
+| Hero text and photo | `app/page.tsx` |
+| Page title and description | `app/layout.tsx` |
+
+In `projects.json`, the project marked `"featured": true` gets the large showcase card. The site's resume links point to the PDF in S3, so upload new versions there and then re-index the chat. The About me section of this README is maintained by hand.
+
+## Project structure
 
 ```
 app/
-├── components/     # React sections (intro, education, experience, etc.)
-├── data/           # Static JSON content
-├── fonts/          # Geist local font files
-├── types/          # Shared TypeScript types
-├── globals.css     # Tailwind directives and custom styles
-├── layout.tsx      # Root layout, fonts, metadata
-└── page.tsx        # Home page
+├── api/chat/route.ts   # Chat endpoint: rate limiting, retrieval, streaming
+├── components/         # Page sections, navigation, and chat widget
+├── data/               # Site content as JSON
+├── hooks/              # Scroll-reveal hook
+├── types/              # Shared TypeScript types
+├── globals.css         # Design tokens and custom styles
+├── layout.tsx          # Root layout, fonts, metadata, analytics
+└── page.tsx            # Home page
+scripts/
+└── ingest.ts           # Indexes the resume in Pinecone
 ```
-
----
 
 ## Deployment
 
-The site is configured for [Vercel](https://vercel.com/) (`vercel.json` sets `"framework": "nextjs"`). Connect the GitHub repository to Vercel and deploy; no extra backend or database configuration is needed.
-
-For manual deployment, run `npm run build` and deploy the output according to [Next.js deployment docs](https://nextjs.org/docs/app/building-your-application/deploying).
+The site is set up to deploy on [Vercel](https://vercel.com/). Import the repository, add the environment variables above to the project, and deploy. `RESUME_URL` is only needed where you run the ingest script.
