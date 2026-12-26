@@ -12,8 +12,7 @@ export default function Volunteer() {
           <p className="section-label">Volunteer</p>
           <h2 className="section-title">Giving back</h2>
           <p className="section-lead">
-            Technology work for a nonprofit I&apos;ve supported since high
-            school.
+            Tech for a cause I care about          
           </p>
         </header>
 
@@ -33,8 +32,7 @@ export default function Volunteer() {
                 Built the donation website supporting care packages, book and clothing drives, and college scholarships.
               </li>
               <li>
-                Increased website traffic by 300% via the Google Ad Grant
-                program, secured $120,000 in ad credits.
+                Secured $120,000 in Google Ad Grants credits, increasing website traffic by 300%.
               </li>
             </ul>
           </article>
