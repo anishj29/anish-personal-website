@@ -20,7 +20,7 @@ export default function Volunteer() {
         <div className="timeline max-w-4xl">
           <article className="volunteer-box reveal-item timeline-item">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-              <time className="meta">September 2020 - Present</time>
+              <time className="meta">September 2020 - January 2025</time>
               <span className="chip w-fit">Leadership</span>
             </div>
             <h3 className="item-title mt-3">Snuggles for Children</h3>
