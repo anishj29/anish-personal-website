@@ -30,13 +30,11 @@ export default function Volunteer() {
 
             <ul className="bullet-list">
               <li>
-                Built a donation website using Squarespace, CSS, and HTML to
-                support initiatives such as sending care packages, distributing
-                books and clothes, and awarding college scholarships.
+                Built the donation website supporting care packages, book and clothing drives, and college scholarships.
               </li>
               <li>
                 Increased website traffic by 300% via the Google Ad Grant
-                program, winning $120,000 in ad credits.
+                program, secured $120,000 in ad credits.
               </li>
             </ul>
           </article>
